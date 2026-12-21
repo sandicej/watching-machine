@@ -4,7 +4,7 @@ An ESP32-S3 with a camera reads the display of an Electrolux washing machine (no
 and sends status and remaining time to Home Assistant. Reading must happen **on the ESP32-S3**
 with a small trained model (TinyML), not in the cloud.
 
-**All code, comments, identifiers and docs in English.** Talk to the user in Italian.
+**All code, comments, identifiers and docs in English.** Talk to the user in English.
 
 ## Hardware
 - ESP32-S3 N16R8 (16 MB flash, 8 MB OPI PSRAM)
