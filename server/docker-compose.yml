@@ -1,0 +1,12 @@
+services:
+  watching-machine-collector:
+    image: python:3.12-slim
+    container_name: watching-machine-collector
+    working_dir: /app
+    command: python3 server.py
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ./photos:/app/photos
+    ports:
+      - "8099:8099"
+    restart: unless-stopped
