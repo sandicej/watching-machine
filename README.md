@@ -66,14 +66,19 @@ OV3660 camera ──> ESP32-S3 ──> find display ──> crop regions ──>
 
 ```
 photo_capture/   ESP32 firmware for data collection (photo every 30 s → NAS)
+usb_capture/     ESP32 firmware that sends photos over the USB cable (no Wi-Fi, for experimenting)
+tools/           PC scripts (usb_capture.py: saves photos sent by usb_capture/)
 server/          Minimal Python server that stores incoming photos by date
 ```
 
 ## Getting started (data collection)
 
-1. Set Wi-Fi credentials and the server URL in `photo_capture/photo_capture.ino`
+1. Copy `photo_capture/secrets.example.h` to `photo_capture/secrets.h` and set Wi-Fi credentials
+   and the server URL (`secrets.h` is gitignored)
 2. Check the camera pins for your board
-3. Flash with Arduino IDE: board `ESP32S3 Dev Module`, PSRAM `OPI PSRAM`, flash `16MB`
+3. Connect the board's UART USB port and flash with PlatformIO:
+   `cd photo_capture && pio run -t upload -t monitor`
+   (or Arduino IDE: board `ESP32S3 Dev Module`, PSRAM `OPI PSRAM`, flash `16MB`)
 4. On the server: `cd server && docker compose up -d`
 5. Open `http://<esp-ip>/photo` to frame the display while mounting the camera
 

@@ -1,0 +1,8 @@
+# PlatformIO build output
+.pio/
+
+# Local credentials
+photo_capture/secrets.h
+
+# Collected photos
+photos/

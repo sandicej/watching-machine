@@ -6,8 +6,8 @@
 //  - sends it via HTTP POST to the collection server (see server/server.py)
 //  - serves http://<esp-ip>/photo to check the framing while mounting the camera
 //
-// Arduino IDE with Espressif's "esp32" core.
-// Board settings: ESP32S3 Dev Module, PSRAM: "OPI PSRAM", Flash Size: 16MB
+// Build with PlatformIO (see platformio.ini) or Arduino IDE with Espressif's "esp32" core
+// (board: ESP32S3 Dev Module, PSRAM: "OPI PSRAM", Flash Size: 16MB).
 
 #include "esp_camera.h"
 #include <WiFi.h>
@@ -15,9 +15,11 @@
 #include <WebServer.h>
 
 // ---------- CONFIGURATION ----------
-const char* WIFI_SSID     = "YOUR_WIFI";
-const char* WIFI_PASSWORD = "YOUR_PASSWORD";
-const char* UPLOAD_URL    = "http://192.168.1.XX:8099/upload";  // server IP
+// Wi-Fi and server address live in secrets.h (copy secrets.example.h)
+#include "secrets.h"
+const char* WIFI_SSID     = WIFI_SSID_VALUE;
+const char* WIFI_PASSWORD = WIFI_PASSWORD_VALUE;
+const char* UPLOAD_URL    = UPLOAD_URL_VALUE;
 const unsigned long CAPTURE_INTERVAL_MS = 30000;  // one photo every 30 seconds
 
 // Resolution: QXGA = 2048x1536, the OV3660 maximum.

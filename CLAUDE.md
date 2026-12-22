@@ -38,8 +38,8 @@ with a small trained model (TinyML), not in the cloud.
 5. The training dataset must come **from the S3 camera**, not from phone photos
 
 ## Status
-- [x] Photo capture firmware (`photo_capture/photo_capture.ino`): QXGA photo every 30 s POSTed to the server;
-      `http://<esp-ip>/photo` shows live framing. Not yet compiled/tested on hardware
+- [x] Photo capture firmware (`photo_capture/`, PlatformIO or Arduino IDE): QXGA photo every 30 s POSTed to the server;
+      `http://<esp-ip>/photo` shows live framing. Builds with PlatformIO; not yet tested on hardware
 - [x] Collection server (`server/server.py` + `docker-compose.yml`): saves to `photos/YYYY-MM-DD/YYYYMMDD_HHMMSS.jpg`. Tested
 - [ ] Labelling tool (semi-automatic: time decreases one minute at a time)
 - [ ] Display detection + region cropping
