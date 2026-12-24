@@ -60,27 +60,34 @@ OV3660 camera ──> ESP32-S3 ──> find display ──> crop regions ──>
 - ESP32-S3 N16R8 (16 MB flash, 8 MB PSRAM)
 - OV3660 camera (up to 2048×1536)
 - 3D-printed mount
-- A home server / NAS with Docker for data collection
+- 16 GB microSD card (FAT32) for the training photos
 
 ## Repository structure
 
 ```
-photo_capture/   ESP32 firmware for data collection (photo every 30 s → NAS)
+photo_capture/   ESP32 firmware for data collection (photo every 30 s → SD card)
 usb_capture/     ESP32 firmware that sends photos over the USB cable (no Wi-Fi, for experimenting)
 tools/           PC scripts (usb_capture.py: saves photos sent by usb_capture/)
-server/          Minimal Python server that stores incoming photos by date
+server/          Minimal Python server that stores uploaded photos by date (not used for now)
 ```
 
 ## Getting started (data collection)
 
 1. Copy `photo_capture/secrets.example.h` to `photo_capture/secrets.h` and set Wi-Fi credentials
-   and the server URL (`secrets.h` is gitignored)
-2. Check the camera pins for your board
-3. Connect the board's UART USB port and flash with PlatformIO:
+   (`secrets.h` is gitignored). Wi-Fi is optional: it sets the clock for file names and serves
+   the framing page; without it photos are still saved
+2. Insert a FAT32 microSD card
+3. Check the camera and SD pins for your board
+4. Connect the board's UART USB port and flash with PlatformIO:
    `cd photo_capture && pio run -t upload -t monitor`
    (or Arduino IDE: board `ESP32S3 Dev Module`, PSRAM `OPI PSRAM`, flash `16MB`)
-4. On the server: `cd server && docker compose up -d`
-5. Open `http://<esp-ip>/photo` to frame the display while mounting the camera
+5. Open `http://<esp-ip>/` (IP printed on the serial monitor) to aim the camera: the live view
+   refreshes itself, and the last photo saved to the card is shown below it.
+   `http://<esp-ip>/gallery` browses all photos on the card and can delete them.
+   Camera settings (exposure, gain, quality...) are on the same page and saved on the board
+7. Later updates go over Wi-Fi: set `upload_port` in `platformio.ini` to the board's IP, then
+   `pio run -e ota -t upload` (or upload `firmware.bin` at `http://<esp-ip>/update`)
+6. Photos are saved to the card as `/YYYY-MM-DD/YYYYMMDD_HHMMSS.jpg`: copy them to the PC
 
 ## Roadmap
 

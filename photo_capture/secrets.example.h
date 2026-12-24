@@ -4,4 +4,6 @@
 
 #define WIFI_SSID_VALUE     "YOUR_WIFI"
 #define WIFI_PASSWORD_VALUE "YOUR_PASSWORD"
-#define UPLOAD_URL_VALUE    "http://192.168.1.XX:8099/upload"  // collection server
+// Optional: protects over-the-air updates (/update, user "admin"). For  pio run -e ota -t upload
+// set the same value in the OTA_PASSWORD environment variable on the PC
+// #define OTA_PASSWORD_VALUE  "YOUR_OTA_PASSWORD"
